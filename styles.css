@@ -481,7 +481,7 @@ form.quote .btn[disabled] { opacity: .7; cursor: wait; }
 .form-status a { color: var(--sky); }
 
 /* ---------- Drone cursor: stand out on dark AND light backgrounds ---------- */
-.drone-cursor { width: 92px; height: 58px; margin: -66px 0 0 -46px; }
+.drone-cursor { width: 64px; height: 40px; margin: -46px 0 0 -32px; }
 .drone-cursor svg {
   /* white outline + sky-blue glow + soft shadow */
   filter:
@@ -493,7 +493,7 @@ form.quote .btn[disabled] { opacity: .7; cursor: wait; }
 .drone-cursor .prop { fill: #ffffff; }
 .drone-cursor .drone-body::before {
   /* glowing halo behind the drone */
-  content: ""; position: absolute; left: 50%; top: 45%; width: 120px; height: 70px;
+  content: ""; position: absolute; left: 50%; top: 45%; width: 86px; height: 50px;
   transform: translate(-50%, -50%); border-radius: 50%; z-index: -1;
   background: radial-gradient(closest-side, rgba(157,217,243,.45), rgba(82,185,124,.18) 60%, transparent);
   animation: drone-halo 1.6s ease-in-out infinite;
