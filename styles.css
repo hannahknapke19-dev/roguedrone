@@ -479,3 +479,32 @@ form.quote .btn[disabled] { opacity: .7; cursor: wait; }
 .form-status.ok { padding: 12px 14px; background: rgba(82,185,124,.15); border: 1px solid var(--grass); color: #d9f5e4; }
 .form-status.err { padding: 12px 14px; background: rgba(255,90,78,.12); border: 1px solid #ff5a4e; color: #ffd9d6; }
 .form-status a { color: var(--sky); }
+
+/* ---------- Drone cursor: stand out on dark AND light backgrounds ---------- */
+.drone-cursor { width: 92px; height: 58px; margin: -66px 0 0 -46px; }
+.drone-cursor svg {
+  /* white outline + sky-blue glow + soft shadow */
+  filter:
+    drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(0 0 7px rgba(157,217,243,.95))
+    drop-shadow(0 10px 10px rgba(0,0,0,.35));
+}
+.drone-cursor .prop { fill: #ffffff; }
+.drone-cursor .drone-body::before {
+  /* glowing halo behind the drone */
+  content: ""; position: absolute; left: 50%; top: 45%; width: 120px; height: 70px;
+  transform: translate(-50%, -50%); border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(157,217,243,.45), rgba(82,185,124,.18) 60%, transparent);
+  animation: drone-halo 1.6s ease-in-out infinite;
+}
+.drone-cursor .drone-body { position: relative; }
+@keyframes drone-halo { 50% { opacity: .55; transform: translate(-50%, -50%) scale(.9); } }
+.drone-dot {
+  width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+  background: var(--grass);
+  box-shadow: 0 0 0 2.5px #fff, 0 0 0 4px rgba(28,33,36,.55), 0 0 12px rgba(82,185,124,.9);
+}
+html.drone-hover .drone-dot { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; }
+.drone-puff i { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.8); }
+.drone-puff b { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-width: 3px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.6); }
